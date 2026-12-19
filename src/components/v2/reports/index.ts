@@ -1,29 +1,18 @@
 export {
-  AdvisoryDossierSheet,
-  AdvisorySection,
-  AdvisoryFigures,
-  AdvisoryHero,
-  AdvisoryStatRow,
-  AdvisoryAssumptions,
-  AdvisoryReading,
-  AdvisoryNote,
-  AdvisoryTable,
-  AdvisoryComposition,
-  AdvisoryPlaybook,
-  AdvisoryInsightRow,
-} from "./advisory-dossier";
+  WordReportSheet,
+  WordInputs,
+  WordSectionTitle,
+  WordNote,
+  WordKvTable,
+  WordTable,
+  WordYearGrid,
+  WordLineChart,
+  WordBarChart,
+} from "./word-report-sheet";
 export {
   V2SipAdvisoryDossier,
   V2_SIP_CALCULATOR_REPORT_ID,
 } from "./sip-advisory-dossier";
-export {
-  SIP_DOSSIER_STYLES,
-  SipStyledDossier,
-  V2_SIP_STYLED_REPORT_ID,
-  buildSipStyleDocument,
-  sipDossierFromReport,
-  type SipDossierStyleId,
-} from "./sip-styles";
 export {
   V2LoanEmiAdvisoryDossier,
   V2_LOAN_EMI_REPORT_ID,
