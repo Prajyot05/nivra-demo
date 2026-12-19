@@ -7,30 +7,33 @@ import {
   type ExecutiveContact,
 } from "@/components/reports/executive-dossier";
 
-/** Word-sample tokens from the Full Set reference reports. */
+/** Word-sample tokens, softened for a cleaner client PDF. */
 export const WORD = {
-  blue: "#0070C0",
-  title: "#0070C0",
-  red: "#FF0000",
-  darkRed: "#C00000",
-  green: "#4EA72E",
-  darkGreen: "#33701E",
-  purple: "#7030A0",
-  purpleTitle: "#77206D",
-  ink: "#000000",
-  border: "#BFBFBF",
-  cyan: "#BDD7EE",
-  mint: "#E2EFDA",
+  blue: "#1D6FA8",
+  title: "#1565A8",
+  red: "#C62828",
+  darkRed: "#B71C1C",
+  green: "#2E7D32",
+  darkGreen: "#1B5E20",
+  purple: "#6A3D8F",
+  purpleTitle: "#6A3D8F",
+  ink: "#1A1A1A",
+  muted: "#5F6B76",
+  border: "#D5DDE5",
+  headerFill: "#F4F7FA",
+  cyan: "#E8F3FB",
+  mint: "#EAF6EA",
   gold: "#DDC655",
-  chartBg: "#F2F2F2",
+  chartBg: "#F7FAFC",
   chartPlot: "#FFFFFF",
-  grid: "#D9D9D9",
-  sipBar: "#9DC3E6",
-  stepBar: "#C0504D",
+  grid: "#E4EAF0",
+  sipBar: "#7EB3D9",
+  stepBar: "#C46B67",
 } as const;
 
 const SHEET_FONT: CSSProperties = {
-  fontFamily: 'Calibri, "Segoe UI", Arial, Helvetica, sans-serif',
+  fontFamily:
+    'Calibri, "Segoe UI", Inter, Arial, Helvetica, sans-serif',
 };
 
 export function rs(value: number): string {
@@ -72,125 +75,121 @@ export function WordReportSheet({
         zIndex: -1,
         isolation: "isolate",
         color: WORD.ink,
-        padding: "28px 48px 36px",
+        padding: "36px 52px 40px",
         ...SHEET_FONT,
       }}
     >
-      <header data-pdf-keep-together="true" style={{ marginBottom: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <img
-            src="/nivra-fintech-mark.png"
-            alt="Nivra Fintech"
-            width={52}
-            height={52}
-            style={{ display: "block", width: 52, height: 52, objectFit: "contain" }}
-          />
-          <div>
-            <div
-              style={{
-                color: WORD.gold,
-                fontWeight: 700,
-                fontSize: 18,
-                letterSpacing: 1.2,
-                lineHeight: 1.05,
-              }}
-            >
-              NIVRA
-            </div>
-            <div
-              style={{
-                color: WORD.gold,
-                fontWeight: 700,
-                fontSize: 13,
-                letterSpacing: 1.4,
-                lineHeight: 1.1,
-              }}
-            >
-              FINTECH
-            </div>
-          </div>
-        </div>
+      <header data-pdf-keep-together="true" style={{ marginBottom: 18 }}>
         <h1
           style={{
-            margin: "8px 0 4px",
+            margin: 0,
             color: WORD.title,
-            fontSize: 32,
+            fontSize: 30,
             fontWeight: 700,
-            lineHeight: 1.1,
+            lineHeight: 1.15,
+            letterSpacing: -0.3,
           }}
         >
           {title}
         </h1>
+        <div
+          style={{
+            marginTop: 10,
+            height: 3,
+            background: WORD.title,
+            width: 72,
+          }}
+        />
         <p
           style={{
-            margin: "6px 0 10px",
+            margin: "14px 0 0",
             textAlign: "center",
             color: WORD.red,
             fontWeight: 700,
-            fontSize: 13,
+            fontSize: 12,
+            letterSpacing: 0.1,
           }}
         >
           ** The information contained in this document is for Educational Purposes ONLY **
         </p>
-        <p
+        <div
           style={{
-            margin: 0,
-            textAlign: "center",
-            color: WORD.purple,
-            fontSize: 15,
+            marginTop: 14,
+            padding: "12px 16px",
+            background: WORD.headerFill,
+            border: `1px solid ${WORD.border}`,
           }}
         >
-          Name: <b>{name}</b>
-          {age != null ? (
-            <>
-              {" "}
-              &nbsp;&nbsp; Age: <b>{age} yrs</b>
-            </>
-          ) : null}
-        </p>
-        <p
-          style={{
-            margin: "4px 0 0",
-            textAlign: "center",
-            fontSize: 13,
-          }}
-        >
-          Email: <b>{email}</b>
-          {" "}
-          &nbsp;&nbsp; Phone: <b>{phone}</b>
-        </p>
+          <p
+            style={{
+              margin: 0,
+              textAlign: "center",
+              color: WORD.purple,
+              fontSize: 15,
+            }}
+          >
+            Name: <b>{name}</b>
+            {age != null ? (
+              <>
+                {" "}
+                &nbsp;&nbsp; Age: <b>{age} yrs</b>
+              </>
+            ) : null}
+          </p>
+          <p
+            style={{
+              margin: "6px 0 0",
+              textAlign: "center",
+              fontSize: 13,
+              color: WORD.muted,
+            }}
+          >
+            Email: <b style={{ color: WORD.ink }}>{email}</b>
+            {" "}
+            &nbsp;&nbsp; Phone: <b style={{ color: WORD.ink }}>{phone}</b>
+          </p>
+        </div>
       </header>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>{children}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>{children}</div>
 
-      <footer data-pdf-keep-together="true" style={{ marginTop: 22 }}>
-        <p
-          style={{
-            margin: 0,
-            color: WORD.blue,
-            fontSize: 12,
-            textAlign: "justify",
-            lineHeight: 1.45,
-          }}
-        >
-          {thankYou}
-        </p>
-        <p style={{ margin: "10px 0 0", color: WORD.blue, fontSize: 12 }}>
-          Nivra Fintech Team!
-        </p>
-        <p style={{ margin: "2px 0 0", color: WORD.blue, fontSize: 12, fontStyle: "italic" }}>
-          The Financial Engineers
-        </p>
-        <p
-          style={{
-            margin: "12px 0 0",
-            textAlign: "center",
-            color: "#666666",
-            fontSize: 11,
-          }}
-        >
-          Powered by Nivra
-        </p>
+      <footer data-pdf-keep-together="true" style={{ marginTop: 26 }}>
+        <div style={{ borderTop: `1px solid ${WORD.border}`, paddingTop: 14 }}>
+          <p
+            style={{
+              margin: 0,
+              color: WORD.blue,
+              fontSize: 12,
+              textAlign: "justify",
+              lineHeight: 1.5,
+            }}
+          >
+            {thankYou}
+          </p>
+          <p style={{ margin: "10px 0 0", color: WORD.blue, fontSize: 12 }}>
+            Nivra Fintech Team!
+          </p>
+          <p
+            style={{
+              margin: "2px 0 0",
+              color: WORD.blue,
+              fontSize: 12,
+              fontStyle: "italic",
+            }}
+          >
+            The Financial Engineers
+          </p>
+          <p
+            style={{
+              margin: "14px 0 0",
+              textAlign: "center",
+              color: WORD.muted,
+              fontSize: 11,
+            }}
+          >
+            Powered by Nivra
+          </p>
+        </div>
       </footer>
     </div>
   );
@@ -200,7 +199,12 @@ export function WordInputs({ children }: { children: ReactNode }) {
   return (
     <div
       data-pdf-keep-together="true"
-      style={{ textAlign: "center", fontSize: 14, lineHeight: 1.55 }}
+      style={{
+        textAlign: "center",
+        fontSize: 14,
+        lineHeight: 1.7,
+        color: WORD.ink,
+      }}
     >
       {children}
     </div>
@@ -221,11 +225,12 @@ export function WordSectionTitle({
   return (
     <p
       style={{
-        margin: "4px 0 8px",
+        margin: "2px 0 10px",
         textAlign: "center",
         color,
         fontWeight: 700,
         fontSize: 16,
+        letterSpacing: 0.1,
       }}
     >
       {children}
@@ -247,8 +252,9 @@ export function WordNote({
         margin: 0,
         textAlign: "center",
         color,
-        fontWeight: 700,
-        fontSize: 14,
+        fontWeight: 600,
+        fontSize: 13.5,
+        lineHeight: 1.45,
       }}
     >
       {children}
@@ -260,7 +266,7 @@ type CellTone = "ink" | "blue" | "green" | "red" | "purple";
 
 const TONE: Record<CellTone, string> = {
   ink: WORD.ink,
-  blue: "#0000FF",
+  blue: WORD.blue,
   green: WORD.green,
   red: WORD.red,
   purple: WORD.purple,
@@ -298,7 +304,7 @@ export function WordKvTable({
           <td
             style={{
               border: `1px solid ${WORD.border}`,
-              padding: "8px 12px",
+              padding: "12px 16px",
               verticalAlign: "top",
               background: leftFill,
               width: right ? "50%" : "100%",
@@ -312,7 +318,7 @@ export function WordKvTable({
             <td
               style={{
                 border: `1px solid ${WORD.border}`,
-                padding: "8px 12px",
+                padding: "12px 16px",
                 verticalAlign: "top",
                 background: rightFill,
                 width: "50%",
@@ -332,7 +338,7 @@ export function WordKvTable({
 function KvLine({ row }: { row: WordKvRow }) {
   const color = TONE[row.tone ?? "ink"];
   return (
-    <p style={{ margin: "0 0 4px", color, fontWeight: row.bold ? 700 : 400 }}>
+    <p style={{ margin: "0 0 6px", color, fontWeight: row.bold ? 700 : 400, lineHeight: 1.4 }}>
       {row.label}: <b>{row.value}</b>
     </p>
   );
@@ -358,7 +364,7 @@ export function WordTable({
       style={{
         width: "100%",
         borderCollapse: "collapse",
-        fontSize: 12,
+        fontSize: 12.5,
       }}
     >
       <thead>
@@ -368,11 +374,11 @@ export function WordTable({
               key={col.key}
               style={{
                 border: `1px solid ${WORD.border}`,
-                padding: "4px 8px",
+                padding: "7px 10px",
                 textAlign: col.align ?? "center",
                 fontWeight: 700,
                 color: col.headerColor ?? WORD.ink,
-                background: "#FFFFFF",
+                background: WORD.headerFill,
               }}
             >
               {col.header}
@@ -388,10 +394,11 @@ export function WordTable({
                 key={col.key}
                 style={{
                   border: `1px solid ${WORD.border}`,
-                  padding: "3px 8px",
+                  padding: "6px 10px",
                   textAlign: col.align ?? "center",
                   color: TONE[row._tone ?? "ink"],
                   fontWeight: row._bold ? 700 : 400,
+                  background: i % 2 === 1 ? "#FBFCFD" : "#FFFFFF",
                 }}
               >
                 {row[col.key]}
@@ -428,7 +435,7 @@ export function WordYearGrid({
       style={{
         width: "100%",
         borderCollapse: "collapse",
-        fontSize: 11,
+        fontSize: 11.5,
       }}
     >
       <thead>
@@ -438,8 +445,9 @@ export function WordYearGrid({
               key={`y${i}`}
               style={{
                 border: `1px solid ${WORD.border}`,
-                padding: "3px 6px",
+                padding: "6px 8px",
                 fontWeight: 700,
+                background: WORD.headerFill,
               }}
             >
               Year
@@ -448,8 +456,9 @@ export function WordYearGrid({
               key={`v${i}`}
               style={{
                 border: `1px solid ${WORD.border}`,
-                padding: "3px 6px",
+                padding: "6px 8px",
                 fontWeight: 700,
+                background: WORD.headerFill,
               }}
             >
               {valueHeader}
@@ -465,8 +474,9 @@ export function WordYearGrid({
                 key={`y${ri}-${ci}`}
                 style={{
                   border: `1px solid ${WORD.border}`,
-                  padding: "2px 6px",
+                  padding: "4px 8px",
                   textAlign: "center",
+                  background: ri % 2 === 1 ? "#FBFCFD" : "#FFFFFF",
                 }}
               >
                 {cell ? cell.year : ""}
@@ -475,8 +485,9 @@ export function WordYearGrid({
                 key={`v${ri}-${ci}`}
                 style={{
                   border: `1px solid ${WORD.border}`,
-                  padding: "2px 6px",
+                  padding: "4px 8px",
                   textAlign: "right",
+                  background: ri % 2 === 1 ? "#FBFCFD" : "#FFFFFF",
                 }}
               >
                 {cell ? cell.value : ""}
@@ -506,9 +517,9 @@ export function WordLineChart({
   series: LineSeries[];
   xLabel?: string;
 }) {
-  const W = 720;
-  const H = 340;
-  const pad = { l: 62, r: 22, t: 42, b: 70 };
+  const W = 760;
+  const H = 332;
+  const pad = { l: 64, r: 24, t: 40, b: 68 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
   const xs = data.map((d) => d.x ?? 0);
@@ -534,14 +545,14 @@ export function WordLineChart({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={title}
-        style={{ background: WORD.chartBg, border: "1px solid #D0D0D0" }}
+        style={{ background: WORD.chartBg, border: `1px solid ${WORD.border}` }}
       >
         <text
           x={W / 2}
           y={24}
           textAnchor="middle"
           fill={WORD.blue}
-          fontSize={16}
+          fontSize={15}
           fontWeight={700}
           fontFamily="Calibri, Arial, sans-serif"
         >
@@ -570,7 +581,7 @@ export function WordLineChart({
                 x={pad.l - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#666"
+                fill={WORD.muted}
                 fontSize={10}
                 fontFamily="Calibri, Arial, sans-serif"
               >
@@ -590,7 +601,7 @@ export function WordLineChart({
               x={x}
               y={pad.t + plotH + 16}
               textAnchor="middle"
-              fill="#666"
+              fill={WORD.muted}
               fontSize={10}
               fontFamily="Calibri, Arial, sans-serif"
             >
@@ -607,7 +618,7 @@ export function WordLineChart({
               <polyline
                 fill="none"
                 stroke={s.color}
-                strokeWidth={2.4}
+                strokeWidth={2.2}
                 points={points}
               />
               {data.map((d, i) => (
@@ -615,7 +626,7 @@ export function WordLineChart({
                   key={`${s.key}-${i}`}
                   cx={xPos(d.x ?? 0)}
                   cy={yPos(d[s.key] ?? 0)}
-                  r={3}
+                  r={2.8}
                   fill={s.color}
                 />
               ))}
@@ -626,14 +637,14 @@ export function WordLineChart({
           x={W / 2}
           y={pad.t + plotH + 32}
           textAnchor="middle"
-          fill="#666"
+          fill={WORD.muted}
           fontSize={11}
           fontFamily="Calibri, Arial, sans-serif"
         >
           {xLabel}
         </text>
         {series.map((s, i) => {
-          const lx = pad.l + i * 180;
+          const lx = pad.l + i * 190;
           return (
             <g key={`leg-${s.key}`}>
               <line
@@ -642,13 +653,13 @@ export function WordLineChart({
                 y1={H - 16}
                 y2={H - 16}
                 stroke={s.color}
-                strokeWidth={2.4}
+                strokeWidth={2.2}
               />
-              <circle cx={lx + 9} cy={H - 16} r={3} fill={s.color} />
+              <circle cx={lx + 9} cy={H - 16} r={2.8} fill={s.color} />
               <text
                 x={lx + 24}
                 y={H - 12}
-                fill="#333"
+                fill={WORD.ink}
                 fontSize={11}
                 fontFamily="Calibri, Arial, sans-serif"
               >
@@ -677,9 +688,9 @@ export function WordBarChart({
   categories: Array<{ label: string; values: Record<string, number> }>;
   series: BarSeries[];
 }) {
-  const W = 720;
-  const H = 340;
-  const pad = { l: 62, r: 18, t: 48, b: 70 };
+  const W = 760;
+  const H = 332;
+  const pad = { l: 64, r: 20, t: 46, b: 68 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
   const maxY = Math.max(
@@ -689,7 +700,7 @@ export function WordBarChart({
   const yMax = niceMax(maxY);
   const yTicks = 5;
   const groupW = plotW / Math.max(categories.length, 1);
-  const barW = Math.min(28, (groupW * 0.7) / Math.max(series.length, 1));
+  const barW = Math.min(30, (groupW * 0.68) / Math.max(series.length, 1));
 
   const yPos = (y: number) => pad.t + plotH - (y / yMax) * plotH;
 
@@ -701,15 +712,14 @@ export function WordBarChart({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={title}
-        style={{ background: "#EAF3FB", border: "1px solid #8FB4D4" }}
+        style={{ background: WORD.chartBg, border: `1px solid ${WORD.border}` }}
       >
-        <rect x={W / 2 - 150} y={10} width={300} height={24} fill="#5B9BD5" />
         <text
           x={W / 2}
-          y={27}
+          y={26}
           textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize={13}
+          fill={WORD.blue}
+          fontSize={14}
           fontWeight={700}
           fontFamily="Calibri, Arial, sans-serif"
         >
@@ -725,13 +735,13 @@ export function WordBarChart({
                 x2={pad.l + plotW}
                 y1={y}
                 y2={y}
-                stroke="#C5D8EA"
+                stroke={WORD.grid}
               />
               <text
                 x={pad.l - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#555"
+                fill={WORD.muted}
                 fontSize={10}
                 fontFamily="Calibri, Arial, sans-serif"
               >
@@ -748,16 +758,16 @@ export function WordBarChart({
               {series.map((s, si) => {
                 const value = cat.values[s.key] ?? 0;
                 const h = (value / yMax) * plotH;
-                const x = gx - (totalBars * barW + (totalBars - 1) * 6) / 2 + si * (barW + 6);
+                const x = gx - (totalBars * barW + (totalBars - 1) * 8) / 2 + si * (barW + 8);
                 const y = pad.t + plotH - h;
                 return (
                   <g key={s.key}>
                     <rect x={x} y={y} width={barW} height={Math.max(h, 0)} fill={s.color} />
                     <text
                       x={x + barW / 2}
-                      y={y - 4}
+                      y={y - 5}
                       textAnchor="middle"
-                      fill="#333"
+                      fill={WORD.ink}
                       fontSize={9}
                       fontFamily="Calibri, Arial, sans-serif"
                     >
@@ -770,7 +780,7 @@ export function WordBarChart({
                 x={gx}
                 y={pad.t + plotH + 18}
                 textAnchor="middle"
-                fill="#333"
+                fill={WORD.ink}
                 fontSize={10}
                 fontFamily="Calibri, Arial, sans-serif"
               >
@@ -780,14 +790,14 @@ export function WordBarChart({
           );
         })}
         {series.map((s, i) => {
-          const lx = pad.l + 180 + i * 160;
+          const lx = pad.l + 200 + i * 170;
           return (
             <g key={`leg-${s.key}`}>
-              <rect x={lx} y={H - 28} width={12} height={12} fill={s.color} />
+              <rect x={lx} y={H - 26} width={12} height={12} fill={s.color} />
               <text
                 x={lx + 18}
-                y={H - 18}
-                fill="#333"
+                y={H - 16}
+                fill={WORD.ink}
                 fontSize={11}
                 fontFamily="Calibri, Arial, sans-serif"
               >
