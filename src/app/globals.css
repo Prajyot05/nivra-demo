@@ -566,6 +566,11 @@
   background: var(--v2-bg);
 }
 
+.v2-root[data-report-font="true"] {
+  --font-sans: Calibri, "Segoe UI", Inter, Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
 /* YouTube-style result bones — tint follows active palette */
 .v2-yt-bone {
   background: linear-gradient(

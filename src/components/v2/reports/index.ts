@@ -3,6 +3,8 @@ export {
   WordInputs,
   WordSectionTitle,
   WordNote,
+  WordChartNote,
+  WordConclusion,
   WordKvTable,
   WordTable,
   WordYearGrid,

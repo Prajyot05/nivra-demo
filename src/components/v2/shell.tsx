@@ -32,6 +32,10 @@ export function V2Shell({ children }: { children: ReactNode }) {
     ? "max-w-none w-full px-4 sm:px-6 lg:px-8"
     : "mx-auto max-w-[1400px] px-4 sm:px-6";
   const classicHref = classicHrefForPath(pathname);
+  const useReportFont =
+    pathname === "/2/sip-calculator" ||
+    pathname === "/2/loan-emi-calculator" ||
+    pathname === "/2/mf-vs-fd-calculator";
   const theme = useMemo(() => getColorTheme(themeId), [themeId]);
   const themeStyle = useMemo(() => buildV2ThemeStyle(themeId), [themeId]);
 
@@ -63,8 +67,17 @@ export function V2Shell({ children }: { children: ReactNode }) {
           !themeReady && "opacity-0",
           themeReady && "opacity-100",
         )}
-        style={themeStyle}
+        style={{
+          ...themeStyle,
+          ...(useReportFont
+            ? {
+                fontFamily:
+                  'Calibri, "Segoe UI", Inter, Arial, Helvetica, sans-serif',
+              }
+            : null),
+        }}
         data-v2-theme={themeId}
+        data-report-font={useReportFont ? "true" : undefined}
       >
         <header className="border-b border-[var(--v2-border)] bg-[var(--v2-surface)]">
           <div

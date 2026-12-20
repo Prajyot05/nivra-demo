@@ -10,7 +10,10 @@ import {
   rs,
   WORD,
   WordBarChart,
+  WordChartNote,
+  WordConclusion,
   WordInputs,
+  WordKeepTogether,
   WordNote,
   WordReportSheet,
   WordSectionTitle,
@@ -60,7 +63,6 @@ export function V2MfVsFdAdvisoryDossier({
       clientName={client}
       age={data.age}
       contact={contact}
-      thankYou="Thank you for reviewing the customized MF vs FD report. We appreciate your trust in Nivra Fintech and remain committed to providing high-quality, goal-oriented financial solutions. Please contact us should you require any further assistance."
     >
       <WordInputs>
         <div>
@@ -122,42 +124,100 @@ export function V2MfVsFdAdvisoryDossier({
         ]}
       />
 
-      <WordNote color={tied ? WORD.purple : WORD.blue}>
-        {tied
-          ? `After tax, both keep the same gain, ${rs(data.mf.postTax)}.`
-          : mfAhead
-            ? `After tax, the Mutual Fund keeps ${rs(gap)} more.`
-            : `After tax, the Fixed Deposit keeps ${rs(gap)} more.`}
-      </WordNote>
       <WordNote color={WORD.purple}>
-        Compare the gain left after tax. A Fixed Deposit has a set rate. A Mutual Fund value can rise or fall.
+        A Fixed Deposit has a set rate. A Mutual Fund value can rise or fall.
       </WordNote>
 
-      <WordBarChart
-        title={`Same amount for ${period}`}
-        categories={[
-          {
-            label: "AMOUNT INVESTED",
-            values: { mf: data.mf.invested, fd: data.fd.invested },
-          },
-          {
-            label: "GAIN",
-            values: { mf: data.mf.gain, fd: data.fd.gain },
-          },
-          {
-            label: "TAX",
-            values: { mf: data.mf.tax, fd: data.fd.tax },
-          },
-          {
-            label: "AMOUNT AT END",
-            values: { mf: data.mf.net, fd: data.fd.net },
-          },
-        ]}
-        series={[
-          { key: "mf", label: "Mutual Fund", color: WORD.sipBar },
-          { key: "fd", label: "Fixed Deposit", color: WORD.stepBar },
-        ]}
-      />
+      <WordKeepTogether>
+        <WordBarChart
+          title={`Same ${rs(data.amount)} kept for ${period}`}
+          categories={[
+            {
+              label: "Money put in",
+              values: { mf: data.mf.invested, fd: data.fd.invested },
+            },
+            {
+              label: "Gain",
+              values: { mf: data.mf.gain, fd: data.fd.gain },
+            },
+            {
+              label: "Tax",
+              values: { mf: data.mf.tax, fd: data.fd.tax },
+            },
+            {
+              label: "Gain after tax",
+              values: { mf: data.mf.postTax, fd: data.fd.postTax },
+            },
+            {
+              label: "Amount at end",
+              values: { mf: data.mf.net, fd: data.fd.net },
+            },
+          ]}
+          series={[
+            { key: "mf", label: "Mutual Fund", color: WORD.sipBar },
+            { key: "fd", label: "Fixed Deposit", color: WORD.stepBar },
+          ]}
+        />
+        <WordChartNote>
+          {tied ? (
+            <>
+              The <span style={{ color: WORD.green }}>Gain after tax</span> bars are the same
+              height. The chart does not show a winner on money kept after tax.
+            </>
+          ) : mfAhead ? (
+            <>
+              The Mutual Fund <span style={{ color: WORD.green }}>Gain after tax</span> bar is
+              taller than the Fixed Deposit bar.{" "}
+              {data.mf.tax > data.fd.tax ? (
+                <>
+                  The Mutual Fund <span style={{ color: WORD.red }}>Tax</span> bar is higher,
+                  but that does not change which side finishes ahead.
+                </>
+              ) : (
+                <>
+                  The Mutual Fund <span style={{ color: WORD.red }}>Tax</span> bar is also
+                  lower, so both tax and gain after tax favour the Mutual Fund.
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              The Fixed Deposit <span style={{ color: WORD.green }}>Gain after tax</span> bar
+              is taller than the Mutual Fund bar. That is the bar to compare, because it is
+              what remains after tax.
+            </>
+          )}
+        </WordChartNote>
+      </WordKeepTogether>
+
+      <WordConclusion>
+        {tied ? (
+          <>
+            Both paths leave the same{" "}
+            <span style={{ color: WORD.green }}>gain of {rs(data.mf.postTax)}</span> after tax.
+            Choose the Fixed Deposit if you need a set rate. Choose the Mutual Fund if you
+            want more flexibility.
+          </>
+        ) : mfAhead ? (
+          <>
+            Choose the Mutual Fund for this period. You keep a{" "}
+            <span style={{ color: WORD.green }}>gain of {rs(data.mf.postTax)}</span>, against{" "}
+            <span style={{ color: WORD.green }}>{rs(data.fd.postTax)}</span> in the Fixed
+            Deposit. Tax on the Mutual Fund is{" "}
+            <span style={{ color: WORD.red }}>{rs(data.mf.tax)}</span>, and you still finish{" "}
+            {rs(gap)} ahead.
+          </>
+        ) : (
+          <>
+            Choose the Fixed Deposit for this period. You keep a{" "}
+            <span style={{ color: WORD.green }}>gain of {rs(data.fd.postTax)}</span>, against{" "}
+            <span style={{ color: WORD.green }}>{rs(data.mf.postTax)}</span> in the Mutual
+            Fund. Tax on the Fixed Deposit is{" "}
+            <span style={{ color: WORD.red }}>{rs(data.fd.tax)}</span>, and you still finish{" "}
+            {rs(gap)} ahead.
+          </>
+        )}
+      </WordConclusion>
     </WordReportSheet>
   );
 }

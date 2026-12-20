@@ -15,6 +15,12 @@ import {
   V2MfVsFdAdvisoryDossier,
   V2_MF_VS_FD_REPORT_ID,
 } from "@/components/v2/reports/mf-vs-fd-advisory-dossier";
+import {
+  mfClosingNote,
+  mfCompareNote,
+  V2ChartNote,
+  V2ClosingTakeaway,
+} from "@/components/v2/advisory-notes";
 import { V2ChartFrame, V2_CHART_CLASS } from "@/components/v2/chart-frame";
 import {
   V2MoneyField,
@@ -395,15 +401,16 @@ export function V2MfVsFdCalculator() {
                         ]}
                       />
                     </V2ChartFrame>
+                    <V2ChartNote>{mfCompareNote(result)}</V2ChartNote>
                   </V2Section>
 
                   <div className="grid gap-3">
                     <V2Section title="MF mix" subtitle="Invested, gain, tax">
-                      <V2ChartFrame heightClass="min-h-[220px] h-[220px]">
+                      <V2ChartFrame heightClass="min-h-[168px] h-auto">
                         <CompositionChart
                           title=""
-                          className="h-full min-h-[220px] !border-0 !bg-transparent !p-0 !shadow-none !rounded-none"
-                          compact
+                          className="h-auto !border-0 !bg-transparent !p-0 !shadow-none !rounded-none"
+                          readable
                           centerValue={result.mf.net}
                           centerLabel="MF net"
                           slices={[
@@ -415,11 +422,11 @@ export function V2MfVsFdCalculator() {
                       </V2ChartFrame>
                     </V2Section>
                     <V2Section title="FD mix" subtitle="Invested, gain, tax">
-                      <V2ChartFrame heightClass="min-h-[220px] h-[220px]">
+                      <V2ChartFrame heightClass="min-h-[168px] h-auto">
                         <CompositionChart
                           title=""
-                          className="h-full min-h-[220px] !border-0 !bg-transparent !p-0 !shadow-none !rounded-none"
-                          compact
+                          className="h-auto !border-0 !bg-transparent !p-0 !shadow-none !rounded-none"
+                          readable
                           centerValue={result.fd.net}
                           centerLabel="FD net"
                           slices={[
@@ -477,6 +484,8 @@ export function V2MfVsFdCalculator() {
                     ]}
                   />
                 </V2Section>
+
+                <V2ClosingTakeaway>{mfClosingNote(result)}</V2ClosingTakeaway>
 
                 <V2Disclaimer>
                   Figures are for illustration only. Comparison uses stated MF and FD rates with

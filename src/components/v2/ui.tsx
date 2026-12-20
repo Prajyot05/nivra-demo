@@ -62,11 +62,11 @@ export function V2Metric({
   const formatted = typeof value === "number" ? formatINRCurrency(value) : value;
 
   return (
-    <div className="min-w-0 border-l border-[var(--v2-border)] pl-3 first:border-l-0 first:pl-0">
-      <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[var(--v2-faint)]">
+    <div className="min-w-0 border-l border-[var(--v2-border)] px-2 text-center first:border-l-0">
+      <p className="text-[13px] font-medium uppercase tracking-[0.04em] text-[var(--v2-muted)]">
         {label}
       </p>
-      <div className={cn("mt-1 flex h-[22px] items-center overflow-hidden text-[18px] font-semibold tabular-nums leading-tight", valueClass)}>
+      <div className={cn("relative mt-1.5 flex min-h-[34px] items-center justify-center overflow-hidden text-[26px] font-semibold tabular-nums leading-tight", valueClass)}>
                 <AnimatePresence mode="popLayout">
                   <motion.div
                     key={formatted}
@@ -79,7 +79,7 @@ export function V2Metric({
                   </motion.div>
                 </AnimatePresence>
       </div>
-      {hint ? <p className="mt-1 text-[12px] text-[var(--v2-muted)]">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-[14px] text-[var(--v2-muted)]">{hint}</p> : null}
     </div>
   );
 }
@@ -94,7 +94,7 @@ export function V2MetricStrip({
   return (
     <div
       className={cn(
-        "grid gap-4 rounded-[var(--v2-radius)] border border-[var(--v2-border)] bg-[var(--v2-surface)] px-4 py-3.5 sm:grid-cols-2 lg:grid-cols-4",
+        "grid gap-4 rounded-[var(--v2-radius)] border border-[var(--v2-border)] bg-[var(--v2-surface)] px-4 py-4 sm:grid-cols-2 lg:grid-cols-4",
         className,
       )}
     >
@@ -170,14 +170,14 @@ export function V2Table({
       {caption ? (
         <p className="mb-2 text-[12px] font-medium text-[var(--v2-muted)]">{caption}</p>
       ) : null}
-      <table className="w-full min-w-[28rem] border-collapse text-[13px]">
+      <table className="w-full min-w-[28rem] border-collapse text-[16px]">
         <thead>
           <tr className="border-b border-[var(--v2-border)] bg-[var(--v2-bg)]">
             {columns.map((col) => (
               <th
                 key={col.key}
                 className={cn(
-                  "px-2.5 py-2 text-left text-[12px] font-semibold uppercase tracking-[0.03em] text-[var(--v2-muted)]",
+                  "px-2.5 py-2 text-left text-[13px] font-semibold uppercase tracking-[0.03em] text-[var(--v2-muted)]",
                   col.align === "right" && "text-right",
                 )}
               >
@@ -196,7 +196,7 @@ export function V2Table({
                 <td
                   key={col.key}
                   className={cn(
-                    "px-2.5 py-2 tabular-nums text-[var(--v2-ink)]",
+                    "px-2.5 py-2.5 font-medium tabular-nums text-[var(--v2-ink)]",
                     col.align === "right" && "text-right",
                   )}
                 >
@@ -251,10 +251,10 @@ function V2ResultsYtSkeleton() {
     <div className="space-y-3" aria-hidden>
       <div className="grid gap-3 rounded-[var(--v2-radius)] border border-[var(--v2-border)] bg-[var(--v2-surface)] px-3 py-3 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="space-y-2 border-l border-[var(--v2-border)] pl-3 first:border-l-0 first:pl-0">
-            <V2YtBone className="h-3 w-16" />
-            <V2YtBone className="h-5 w-28" />
-            <V2YtBone className="h-2.5 w-20" />
+          <div key={i} className="space-y-2 border-l border-[var(--v2-border)] px-2 first:border-l-0">
+            <V2YtBone className="mx-auto h-3 w-16" />
+            <V2YtBone className="mx-auto h-7 w-32" />
+            <V2YtBone className="mx-auto h-2.5 w-20" />
           </div>
         ))}
       </div>

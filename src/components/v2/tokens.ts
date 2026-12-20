@@ -46,15 +46,15 @@ export const V2_MONEY_INPUT_MAX = 100 * 1_00_00_000;
  * Age max 100 → 3 digits. Years max 100. Days max 36500.
  */
 export const v2FieldWidth = {
-  age: "w-[4.5rem]",
-  years: "w-[5rem]",
-  months: "w-[5.25rem]",
-  percent: "w-[5.75rem]",
-  days: "w-[6.25rem]",
+  age: "w-[5rem]",
+  years: "w-[5.5rem]",
+  months: "w-[5.75rem]",
+  percent: "w-[6.25rem]",
+  days: "w-[6.75rem]",
   phone: "w-[10rem]",
   /** ₹100 Cr formatted: 100,00,00,000 */
-  money: "w-[11rem]",
-  moneyWide: "w-[11.5rem]",
+  money: "w-[12rem]",
+  moneyWide: "w-[12.5rem]",
   name: "w-[14rem]",
   email: "w-[16rem]",
   text: "w-[12rem]",

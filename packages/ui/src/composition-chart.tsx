@@ -53,6 +53,11 @@ export function CompositionChart({
   thinRing = true,
   /** Tax / net corpus callouts below the donut (not pie slices). */
   footer,
+  /**
+   * Readable mix layout: short label in the hole, full INR beside the donut,
+   * tighter frame. Use when long amounts cannot fit inside the ring.
+   */
+  readable = false,
 }: {
   title?: string;
   slices: CompositionSlice[];
@@ -67,6 +72,7 @@ export function CompositionChart({
   size?: "default" | "lg";
   thinRing?: boolean;
   footer?: ReactNode;
+  readable?: boolean;
 }) {
   const [activeIndex, setActiveIndex] = useState<number | undefined>(undefined);
   const large = size === "lg";
@@ -97,17 +103,21 @@ export function CompositionChart({
 
   // Donut + legend sit side by side only when the card itself is wide enough.
   // Viewport breakpoints lie here: these cards are often in a narrow column.
-  const shell = large
-    ? `@container flex h-full min-h-0 flex-1 flex-col ${CARD} ${CARD_PAD} ${className ?? ""}`
-    : compact
-      ? `@container flex h-full min-h-0 flex-col ${CARD} ${CARD_PAD_TIGHT} ${className ?? ""}`
-      : `@container flex min-h-[260px] flex-1 flex-col ${CARD} ${CARD_PAD} ${className ?? ""}`;
+  const shell = readable
+    ? `@container flex h-full min-h-0 flex-col ${className ?? ""}`
+    : large
+      ? `@container flex h-full min-h-0 flex-1 flex-col ${CARD} ${CARD_PAD} ${className ?? ""}`
+      : compact
+        ? `@container flex h-full min-h-0 flex-col ${CARD} ${CARD_PAD_TIGHT} ${className ?? ""}`
+        : `@container flex min-h-[260px] flex-1 flex-col ${CARD} ${CARD_PAD} ${className ?? ""}`;
 
-  const donutBox = large
-    ? "relative aspect-square h-[168px] w-[168px] max-w-full shrink-0 sm:h-[184px] sm:w-[184px]"
-    : compact
-      ? "relative aspect-square h-[168px] w-[168px] max-w-full"
-      : "relative aspect-square h-[176px] w-[176px] max-w-full";
+  const donutBox = readable
+    ? "relative aspect-square h-[148px] w-[148px] max-w-full shrink-0"
+    : large
+      ? "relative aspect-square h-[168px] w-[168px] max-w-full shrink-0 sm:h-[184px] sm:w-[184px]"
+      : compact
+        ? "relative aspect-square h-[168px] w-[168px] max-w-full"
+        : "relative aspect-square h-[176px] w-[176px] max-w-full";
 
   // Compact: slightly smaller hole so long INR amounts keep clear of the ring.
   const innerRadius = thinRing
@@ -123,12 +133,14 @@ export function CompositionChart({
 
   return (
     <div className={shell}>
-      <div className={`mb-2 shrink-0 ${SECTION_TITLE}`}>{title}</div>
+      {title ? <div className={`mb-2 shrink-0 ${SECTION_TITLE}`}>{title}</div> : null}
       <div
         className={`flex min-h-0 w-full flex-1 flex-col items-center ${
-          compact
-            ? "gap-3 @sm:flex-row @sm:items-center @sm:justify-between"
-            : "gap-4 @sm:flex-row @sm:items-center @sm:gap-5"
+          readable
+            ? "gap-3 @sm:flex-row @sm:items-center @sm:gap-5"
+            : compact
+              ? "gap-3 @sm:flex-row @sm:items-center @sm:justify-between"
+              : "gap-4 @sm:flex-row @sm:items-center @sm:gap-5"
         }`}
       >
         <div className="flex shrink-0 items-center justify-center overflow-visible">
@@ -190,39 +202,59 @@ export function CompositionChart({
               {/* Keep the centre label inside the ring hole (innerRadius above). */}
               <div
                 className={`flex flex-col items-center justify-center overflow-hidden text-center ${
-                  compact ? "w-[54%]" : thinRing ? "w-[68%]" : "w-[54%]"
+                  readable ? "w-[62%]" : compact ? "w-[54%]" : thinRing ? "w-[68%]" : "w-[54%]"
                 }`}
               >
-                <div
-                  className={`w-full font-bold tabular-nums text-[var(--app-text)] ${corpusFont} ${
-                    compact ? "whitespace-nowrap" : ""
-                  }`}
-                  style={compact ? undefined : { wordBreak: "break-all" }}
-                >
-                  {label}
-                </div>
-                <div
-                  className={`mt-0.5 font-semibold uppercase tracking-wide text-[var(--app-text-subtle)] ${
-                    compact
-                      ? "text-[8px] leading-tight"
-                      : large
-                        ? "text-[9px] leading-tight sm:text-[10px]"
-                        : "text-[8px] leading-tight sm:text-[9px]"
-                  }`}
-                >
-                  {centerLabel}
-                </div>
+                {readable ? (
+                  <div className="text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--app-text-muted)]">
+                    {centerLabel}
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      className={`w-full font-bold tabular-nums text-[var(--app-text)] ${corpusFont} ${
+                        compact ? "whitespace-nowrap" : ""
+                      }`}
+                      style={compact ? undefined : { wordBreak: "break-all" }}
+                    >
+                      {label}
+                    </div>
+                    <div
+                      className={`mt-0.5 font-semibold uppercase tracking-wide text-[var(--app-text-subtle)] ${
+                        compact
+                          ? "text-[8px] leading-tight"
+                          : large
+                            ? "text-[9px] leading-tight sm:text-[10px]"
+                            : "text-[8px] leading-tight sm:text-[9px]"
+                      }`}
+                    >
+                      {centerLabel}
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
         </div>
         <div
           className={
-            compact
-              ? "min-w-0 shrink-0 space-y-2 @sm:pr-1"
-              : "custom-scrollbar min-w-0 w-full flex-1 space-y-2.5 sm:max-h-none"
+            readable
+              ? "min-w-0 w-full flex-1 space-y-2"
+              : compact
+                ? "min-w-0 shrink-0 space-y-2 @sm:pr-1"
+                : "custom-scrollbar min-w-0 w-full flex-1 space-y-2.5 sm:max-h-none"
           }
         >
+          {readable ? (
+            <div className="mb-1">
+              <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[var(--app-text-muted)]">
+                {centerLabel}
+              </p>
+              <p className="mt-0.5 text-[22px] font-semibold tabular-nums leading-tight text-[var(--app-text)]">
+                {label}
+              </p>
+            </div>
+          ) : null}
           {slices.map((s) => {
             const pct = sliceSum > 0 ? (Math.max(0, s.value) / sliceSum) * 100 : 0;
             const pctLabel = pct >= 10 ? pct.toFixed(1) : pct.toFixed(2);
@@ -233,12 +265,16 @@ export function CompositionChart({
               >
                 <div className="flex min-w-0 items-center gap-2 text-[var(--app-text-muted)]">
                   <span
-                    className={`shrink-0 rounded-full ${large ? "h-2.5 w-2.5" : "h-2 w-2"}`}
+                    className={`shrink-0 rounded-full ${large || readable ? "h-2.5 w-2.5" : "h-2 w-2"}`}
                     style={{ backgroundColor: s.color }}
                   />
                   <span
                     className={`min-w-0 font-medium leading-tight ${
-                      large ? "text-xs sm:text-sm" : "text-[11px] sm:text-xs"
+                      readable
+                        ? "text-[15px]"
+                        : large
+                          ? "text-xs sm:text-sm"
+                          : "text-[11px] sm:text-xs"
                     }`}
                   >
                     {s.name}
@@ -250,8 +286,12 @@ export function CompositionChart({
                   </span>
                 </div>
                 <div
-                  className={`whitespace-nowrap text-right tabular-nums font-semibold text-[var(--app-text)] ${
-                    large ? "text-xs sm:text-sm" : "text-[11px] sm:text-xs"
+                  className={`whitespace-nowrap text-right tabular-nums text-[var(--app-text)] ${
+                    readable
+                      ? "text-[16px] font-medium"
+                      : large
+                        ? "text-xs font-semibold sm:text-sm"
+                        : "text-[11px] font-semibold sm:text-xs"
                   }`}
                 >
                   {formatINRCurrency(s.value)}

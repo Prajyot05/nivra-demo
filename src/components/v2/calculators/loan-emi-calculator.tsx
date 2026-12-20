@@ -20,6 +20,13 @@ import {
   V2LoanEmiAdvisoryDossier,
   V2_LOAN_EMI_REPORT_ID,
 } from "@/components/v2/reports/loan-emi-advisory-dossier";
+import {
+  loanBalanceNote,
+  loanClosingNote,
+  loanEmiSplitNote,
+  V2ChartNote,
+  V2ClosingTakeaway,
+} from "@/components/v2/advisory-notes";
 import { V2ChartFrame, V2_CHART_CLASS } from "@/components/v2/chart-frame";
 import {
   V2MoneyField,
@@ -163,14 +170,29 @@ export function V2LoanEmiCalculator() {
     if (!result?.schedule?.length) return [];
     const byYear = new Map<
       number,
-      { year: number; principal: number; interest: number; balance: number }
+      {
+        year: number;
+        principal: number;
+        interest: number;
+        balance: number;
+        interestToDate: number;
+      }
     >();
+    let interestToDate = 0;
     for (const row of result.schedule) {
       const year = Math.ceil(row.month / 12);
-      const prev = byYear.get(year) ?? { year, principal: 0, interest: 0, balance: row.balance };
+      interestToDate += row.interest;
+      const prev = byYear.get(year) ?? {
+        year,
+        principal: 0,
+        interest: 0,
+        balance: row.balance,
+        interestToDate: 0,
+      };
       prev.principal += row.principal;
       prev.interest += row.interest;
       prev.balance = row.balance;
+      prev.interestToDate = interestToDate;
       byYear.set(year, prev);
     }
     return Array.from(byYear.values());
@@ -397,13 +419,17 @@ export function V2LoanEmiCalculator() {
                         ]}
                       />
                     </V2ChartFrame>
+                    <V2ChartNote>
+                      {loanEmiSplitNote(yearlyRows, result.totalInterest)}
+                    </V2ChartNote>
                   </V2Section>
 
                   <V2Section title="Principal vs interest" subtitle="Lifetime composition">
-                    <V2ChartFrame>
+                    <V2ChartFrame heightClass="min-h-[168px] h-auto">
                       <CompositionChart
                         title=""
-                        className={V2_CHART_CLASS}
+                        className="h-auto !border-0 !bg-transparent !p-0 !shadow-none !rounded-none"
+                        readable
                         centerValue={result.totalPaid}
                         centerLabel="Total paid"
                         slices={[
@@ -420,6 +446,19 @@ export function V2LoanEmiCalculator() {
                         ]}
                       />
                     </V2ChartFrame>
+                    <V2ChartNote>
+                      {result.totalInterest > result.totalPrincipal ? (
+                        <>
+                          Interest is the larger slice of everything paid. That extra cost is
+                          why the loan costs more than the amount borrowed.
+                        </>
+                      ) : (
+                        <>
+                          Principal is the larger slice of everything paid. Interest is the
+                          extra cost on top of the loan.
+                        </>
+                      )}
+                    </V2ChartNote>
                   </V2Section>
                 </div>
 
@@ -446,6 +485,9 @@ export function V2LoanEmiCalculator() {
                       ]}
                     />
                   </V2ChartFrame>
+                  <V2ChartNote>
+                    {loanBalanceNote(yearlyRows, result.totalInterest, principal)}
+                  </V2ChartNote>
                 </V2Section>
 
                 <V2Section title="Year-wise summary" subtitle="Aggregated from the monthly schedule">
@@ -464,6 +506,14 @@ export function V2LoanEmiCalculator() {
                     }))}
                   />
                 </V2Section>
+
+                <V2ClosingTakeaway>
+                  {loanClosingNote({
+                    emi: result.emi,
+                    totalInterest: result.totalInterest,
+                    recoverMonthlySip: result.recoverMonthlySip,
+                  })}
+                </V2ClosingTakeaway>
 
                 <V2Disclaimer>
                   Figures are for illustration only. EMI uses a nominal monthly rate (annual ÷ 12).

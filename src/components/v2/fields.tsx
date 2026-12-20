@@ -105,10 +105,12 @@ function inputVisualClass(visual: FieldVisual) {
 }
 
 const inputBaseClass = cn(
-  "h-8 w-full rounded-[var(--v2-radius)] border bg-[var(--v2-surface)] px-2 text-[13px] tabular-nums text-[var(--v2-ink)] outline-none shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
+  "h-10 w-full rounded-[var(--v2-radius)] border bg-[var(--v2-surface)] px-2 text-[16px] font-medium tabular-nums text-[var(--v2-ink)] outline-none shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
   "placeholder:text-[var(--v2-faint)]",
   TRANSITION,
 );
+
+const numericInputClass = "text-center";
 
 function FieldFrame({
   label,
@@ -289,7 +291,7 @@ export function V2MoneyField({
       htmlFor={id}
     >
       <div className="relative">
-        <span className="pointer-events-none absolute left-2.5 top-1/2 z-10 -translate-y-1/2 text-[13px] text-[var(--v2-muted)]">
+        <span className="pointer-events-none absolute left-2.5 top-1/2 z-10 -translate-y-1/2 text-[16px] font-medium text-[var(--v2-muted)]">
           ₹
         </span>
         <input
@@ -313,7 +315,7 @@ export function V2MoneyField({
             if (typeof max === "number" && next > max) next = max;
             onChange(next);
           }}
-          className={cn(inputBaseClass, inputVisualClass(visual), "pl-6")}
+          className={cn(inputBaseClass, inputVisualClass(visual), numericInputClass, "pl-6")}
         />
       </div>
       {slider ? (
@@ -405,9 +407,9 @@ export function V2PercentField({
             const next = Number(raw);
             if (Number.isFinite(next)) onChange(next);
           }}
-          className={cn(inputBaseClass, inputVisualClass(visual), "pr-7")}
+          className={cn(inputBaseClass, inputVisualClass(visual), numericInputClass, "pr-7")}
         />
-        <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[13px] text-[var(--v2-muted)]">
+        <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[16px] font-medium text-[var(--v2-muted)]">
           %
         </span>
       </div>
@@ -495,10 +497,10 @@ export function V2NumberField({
             if (typeof max === "number") next = Math.min(max, next);
             onChange(next);
           }}
-          className={cn(inputBaseClass, inputVisualClass(visual), suffix && "pr-10")}
+          className={cn(inputBaseClass, inputVisualClass(visual), numericInputClass, suffix && "pr-10")}
         />
         {suffix ? (
-          <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-[var(--v2-faint)]">
+          <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[13px] font-medium text-[var(--v2-faint)]">
             {suffix}
           </span>
         ) : null}

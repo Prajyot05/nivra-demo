@@ -7,28 +7,29 @@ import {
   type ExecutiveContact,
 } from "@/components/reports/executive-dossier";
 
-/** Word-sample tokens, softened for a cleaner client PDF. */
+/** Colors taken from the uploaded Word report samples. */
 export const WORD = {
-  blue: "#1D6FA8",
-  title: "#1565A8",
-  red: "#C62828",
-  darkRed: "#B71C1C",
-  green: "#2E7D32",
-  darkGreen: "#1B5E20",
-  purple: "#6A3D8F",
-  purpleTitle: "#6A3D8F",
-  ink: "#1A1A1A",
-  muted: "#5F6B76",
-  border: "#D5DDE5",
-  headerFill: "#F4F7FA",
-  cyan: "#E8F3FB",
-  mint: "#EAF6EA",
+  blue: "#0070C0",
+  title: "#0070C0",
+  sipBlue: "#0000FF",
+  red: "#FF0000",
+  darkRed: "#C00000",
+  green: "#4EA72E",
+  darkGreen: "#33701E",
+  purple: "#7030A0",
+  purpleTitle: "#7030A0",
+  ink: "#000000",
+  muted: "#333333",
+  border: "#BFBFBF",
+  headerFill: "#F2F2F2",
+  cyan: "#DEEBF7",
+  mint: "#E2EFDA",
   gold: "#DDC655",
-  chartBg: "#F7FAFC",
+  chartBg: "#FFFFFF",
   chartPlot: "#FFFFFF",
-  grid: "#E4EAF0",
-  sipBar: "#7EB3D9",
-  stepBar: "#C46B67",
+  grid: "#D9D9D9",
+  sipBar: "#5B9BD5",
+  stepBar: "#C0504D",
 } as const;
 
 const SHEET_FONT: CSSProperties = {
@@ -47,9 +48,10 @@ type WordReportSheetProps = {
   clientName: string;
   age?: number;
   contact?: ExecutiveContact;
-  thankYou: string;
   children: ReactNode;
 };
+
+const CHART_WIDTH = 760;
 
 export function WordReportSheet({
   id,
@@ -57,7 +59,6 @@ export function WordReportSheet({
   clientName,
   age,
   contact = DUMMY_REPORT_CONTACT,
-  thankYou,
   children,
 }: WordReportSheetProps) {
   const email = contact.email?.trim() || DUMMY_REPORT_CONTACT.email;
@@ -84,7 +85,7 @@ export function WordReportSheet({
           style={{
             margin: 0,
             color: WORD.title,
-            fontSize: 30,
+            fontSize: 32,
             fontWeight: 700,
             lineHeight: 1.15,
             letterSpacing: -0.3,
@@ -106,90 +107,55 @@ export function WordReportSheet({
             textAlign: "center",
             color: WORD.red,
             fontWeight: 700,
-            fontSize: 12,
+            fontSize: 13,
             letterSpacing: 0.1,
           }}
         >
           ** The information contained in this document is for Educational Purposes ONLY **
         </p>
-        <div
+        <p
           style={{
-            marginTop: 14,
-            padding: "12px 16px",
-            background: WORD.headerFill,
-            border: `1px solid ${WORD.border}`,
+            margin: "14px 0 0",
+            textAlign: "center",
+            color: WORD.purple,
+            fontSize: 18,
           }}
         >
-          <p
-            style={{
-              margin: 0,
-              textAlign: "center",
-              color: WORD.purple,
-              fontSize: 15,
-            }}
-          >
-            Name: <b>{name}</b>
-            {age != null ? (
-              <>
-                {" "}
-                &nbsp;&nbsp; Age: <b>{age} yrs</b>
-              </>
-            ) : null}
-          </p>
-          <p
-            style={{
-              margin: "6px 0 0",
-              textAlign: "center",
-              fontSize: 13,
-              color: WORD.muted,
-            }}
-          >
-            Email: <b style={{ color: WORD.ink }}>{email}</b>
-            {" "}
-            &nbsp;&nbsp; Phone: <b style={{ color: WORD.ink }}>{phone}</b>
-          </p>
-        </div>
+          Name: <b>{name}</b>
+          {age != null ? (
+            <>
+              {" "}
+              &nbsp;&nbsp; Age: <b>{age} yrs</b>
+            </>
+          ) : null}
+        </p>
+        <p
+          style={{
+            margin: "6px 0 0",
+            textAlign: "center",
+            fontSize: 15,
+            color: WORD.ink,
+          }}
+        >
+          Email: <b>{email}</b>
+          {" "}
+          &nbsp;&nbsp; Phone: <b>{phone}</b>
+        </p>
       </header>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>{children}</div>
 
       <footer data-pdf-keep-together="true" style={{ marginTop: 26 }}>
-        <div style={{ borderTop: `1px solid ${WORD.border}`, paddingTop: 14 }}>
-          <p
-            style={{
-              margin: 0,
-              color: WORD.blue,
-              fontSize: 12,
-              textAlign: "justify",
-              lineHeight: 1.5,
-            }}
-          >
-            {thankYou}
-          </p>
-          <p style={{ margin: "10px 0 0", color: WORD.blue, fontSize: 12 }}>
-            Nivra Fintech Team!
-          </p>
-          <p
-            style={{
-              margin: "2px 0 0",
-              color: WORD.blue,
-              fontSize: 12,
-              fontStyle: "italic",
-            }}
-          >
-            The Financial Engineers
-          </p>
-          <p
-            style={{
-              margin: "14px 0 0",
-              textAlign: "center",
-              color: WORD.muted,
-              fontSize: 11,
-            }}
-          >
-            Powered by Nivra
-          </p>
-        </div>
+        <p
+          style={{
+            margin: 0,
+            textAlign: "center",
+            color: WORD.muted,
+            fontSize: 12,
+          }}
+        >
+          Powered by Nivra
+        </p>
       </footer>
     </div>
   );
@@ -201,7 +167,7 @@ export function WordInputs({ children }: { children: ReactNode }) {
       data-pdf-keep-together="true"
       style={{
         textAlign: "center",
-        fontSize: 14,
+        fontSize: 16,
         lineHeight: 1.7,
         color: WORD.ink,
       }}
@@ -229,7 +195,7 @@ export function WordSectionTitle({
         textAlign: "center",
         color,
         fontWeight: 700,
-        fontSize: 16,
+        fontSize: 18,
         letterSpacing: 0.1,
       }}
     >
@@ -253,7 +219,7 @@ export function WordNote({
         textAlign: "center",
         color,
         fontWeight: 600,
-        fontSize: 13.5,
+        fontSize: 15,
         lineHeight: 1.45,
       }}
     >
@@ -266,17 +232,67 @@ type CellTone = "ink" | "blue" | "green" | "red" | "purple";
 
 const TONE: Record<CellTone, string> = {
   ink: WORD.ink,
-  blue: WORD.blue,
+  blue: WORD.sipBlue,
   green: WORD.green,
   red: WORD.red,
   purple: WORD.purple,
 };
+
+export function WordChartNote({ children }: { children: ReactNode }) {
+  return (
+    <p
+      data-pdf-keep-together="true"
+      style={{
+        width: CHART_WIDTH,
+        margin: "8px auto 0",
+        textAlign: "left",
+        color: WORD.ink,
+        fontSize: 16,
+        fontWeight: 400,
+        lineHeight: 1.5,
+      }}
+    >
+      {children}
+    </p>
+  );
+}
+
+export function WordConclusion({ children }: { children: ReactNode }) {
+  return (
+    <div data-pdf-keep-together="true" style={{ marginTop: 4 }}>
+      <p
+        style={{
+          margin: 0,
+          textAlign: "center",
+          color: WORD.purple,
+          fontSize: 18,
+          fontWeight: 800,
+        }}
+      >
+        What this means for you
+      </p>
+      <p
+        style={{
+          margin: "10px 0 0",
+          textAlign: "center",
+          color: WORD.ink,
+          fontSize: 18,
+          fontWeight: 700,
+          lineHeight: 1.5,
+        }}
+      >
+        {children}
+      </p>
+    </div>
+  );
+}
 
 export type WordKvRow = {
   label: string;
   value: string;
   tone?: CellTone;
   bold?: boolean;
+  emphasis?: boolean;
 };
 
 export function WordKvTable({
@@ -296,7 +312,7 @@ export function WordKvTable({
       style={{
         width: "100%",
         borderCollapse: "collapse",
-        fontSize: 13,
+        fontSize: 15,
       }}
     >
       <tbody>
@@ -337,9 +353,21 @@ export function WordKvTable({
 
 function KvLine({ row }: { row: WordKvRow }) {
   const color = TONE[row.tone ?? "ink"];
+  if (row.emphasis) {
+    return (
+      <p style={{ margin: "0 0 10px", lineHeight: 1.3 }}>
+        <span style={{ display: "block", color: WORD.ink, fontSize: 14, fontWeight: 700 }}>
+          {row.label}
+        </span>
+        <span style={{ display: "block", color, fontSize: 22, fontWeight: 800 }}>
+          {row.value}
+        </span>
+      </p>
+    );
+  }
   return (
     <p style={{ margin: "0 0 6px", color, fontWeight: row.bold ? 700 : 400, lineHeight: 1.4 }}>
-      {row.label}: <b>{row.value}</b>
+      {row.label}: <b style={{ fontSize: 17 }}>{row.value}</b>
     </p>
   );
 }
@@ -364,7 +392,7 @@ export function WordTable({
       style={{
         width: "100%",
         borderCollapse: "collapse",
-        fontSize: 12.5,
+        fontSize: 14,
       }}
     >
       <thead>
@@ -394,9 +422,10 @@ export function WordTable({
                 key={col.key}
                 style={{
                   border: `1px solid ${WORD.border}`,
-                  padding: "6px 10px",
+                  padding: "5px 10px",
                   textAlign: col.align ?? "center",
                   color: TONE[row._tone ?? "ink"],
+                  fontSize: col.align === "left" ? 14 : 17,
                   fontWeight: row._bold ? 700 : 400,
                   background: i % 2 === 1 ? "#FBFCFD" : "#FFFFFF",
                 }}
@@ -435,7 +464,7 @@ export function WordYearGrid({
       style={{
         width: "100%",
         borderCollapse: "collapse",
-        fontSize: 11.5,
+        fontSize: 13,
       }}
     >
       <thead>
@@ -474,8 +503,9 @@ export function WordYearGrid({
                 key={`y${ri}-${ci}`}
                 style={{
                   border: `1px solid ${WORD.border}`,
-                  padding: "4px 8px",
+                  padding: "3px 8px",
                   textAlign: "center",
+                  fontSize: 16,
                   background: ri % 2 === 1 ? "#FBFCFD" : "#FFFFFF",
                 }}
               >
@@ -485,8 +515,9 @@ export function WordYearGrid({
                 key={`v${ri}-${ci}`}
                 style={{
                   border: `1px solid ${WORD.border}`,
-                  padding: "4px 8px",
+                  padding: "3px 8px",
                   textAlign: "right",
+                  fontSize: 16,
                   background: ri % 2 === 1 ? "#FBFCFD" : "#FFFFFF",
                 }}
               >
@@ -506,6 +537,46 @@ type LineSeries = {
   color: string;
 };
 
+function endLabels(
+  data: Array<Record<string, number>>,
+  series: LineSeries[],
+  yPos: (y: number) => number,
+): Array<{ key: string; x: number; y: number; value: number; color: string }> {
+  const last = data[data.length - 1];
+  if (!last) return [];
+  const placed = series
+    .map((s) => ({
+      key: s.key,
+      x: last.x ?? 0,
+      value: last[s.key] ?? 0,
+      color: s.color,
+      pointY: yPos(last[s.key] ?? 0),
+    }))
+    .sort((a, b) => a.pointY - b.pointY);
+  const used: number[] = [];
+  return placed.map((label) => {
+    let y = label.pointY - 12;
+    if (used.some((prev) => Math.abs(prev - y) < 16)) {
+      y = label.pointY + 16;
+    }
+    used.push(y);
+    return {
+      key: label.key,
+      x: label.x,
+      value: label.value,
+      color: label.color,
+      y,
+    };
+  });
+}
+
+function keyPointIndexes(length: number): number[] {
+  if (length <= 0) return [];
+  if (length === 1) return [0];
+  const mid = Math.floor((length - 1) / 2);
+  return Array.from(new Set([0, mid, length - 1]));
+}
+
 export function WordLineChart({
   title,
   data,
@@ -518,8 +589,8 @@ export function WordLineChart({
   xLabel?: string;
 }) {
   const W = 760;
-  const H = 332;
-  const pad = { l: 64, r: 24, t: 40, b: 68 };
+  const H = 368;
+  const pad = { l: 68, r: 28, t: 48, b: 72 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
   const xs = data.map((d) => d.x ?? 0);
@@ -528,14 +599,24 @@ export function WordLineChart({
   const maxX = Math.max(...xs, 1);
   const maxY = Math.max(...ys, 1);
   const yMax = niceMax(maxY);
-  const yTicks = 5;
-  const inset = 10;
+  const yTicks = 6;
+  const inset = 12;
 
   const xPos = (x: number) =>
     pad.l +
     inset +
     ((x - minX) / Math.max(maxX - minX, 1)) * (plotW - inset * 2);
   const yPos = (y: number) => pad.t + plotH - (y / yMax) * plotH;
+
+  const first = series[0];
+  const areaPoints =
+    first && data.length > 0
+      ? [
+          `${xPos(data[0]?.x ?? 0)},${yPos(0)}`,
+          ...data.map((d) => `${xPos(d.x ?? 0)},${yPos(d[first.key] ?? 0)}`),
+          `${xPos(data[data.length - 1]?.x ?? 0)},${yPos(0)}`,
+        ].join(" ")
+      : "";
 
   return (
     <div data-pdf-keep-together="true" style={{ display: "flex", justifyContent: "center" }}>
@@ -549,10 +630,10 @@ export function WordLineChart({
       >
         <text
           x={W / 2}
-          y={24}
+          y={26}
           textAnchor="middle"
           fill={WORD.blue}
-          fontSize={15}
+          fontSize={17}
           fontWeight={700}
           fontFamily="Calibri, Arial, sans-serif"
         >
@@ -582,7 +663,7 @@ export function WordLineChart({
                 y={y + 4}
                 textAnchor="end"
                 fill={WORD.muted}
-                fontSize={10}
+                fontSize={12}
                 fontFamily="Calibri, Arial, sans-serif"
               >
                 {formatCompactINR(value)}
@@ -592,8 +673,25 @@ export function WordLineChart({
         })}
         {data.map((d, i) => {
           const x = xPos(d.x ?? i + 1);
+          return (
+            <line
+              key={`vx${i}`}
+              x1={x}
+              x2={x}
+              y1={pad.t}
+              y2={pad.t + plotH}
+              stroke={WORD.grid}
+              strokeOpacity={0.7}
+            />
+          );
+        })}
+        {areaPoints ? (
+          <polygon points={areaPoints} fill={first?.color ?? WORD.blue} opacity={0.1} />
+        ) : null}
+        {data.map((d, i) => {
+          const x = xPos(d.x ?? i + 1);
           const show =
-            data.length <= 16 || i === 0 || i === data.length - 1 || (d.x ?? 0) % 2 === 0;
+            data.length <= 20 || i === 0 || i === data.length - 1 || (d.x ?? 0) % 2 === 0;
           if (!show) return null;
           return (
             <text
@@ -602,7 +700,7 @@ export function WordLineChart({
               y={pad.t + plotH + 16}
               textAnchor="middle"
               fill={WORD.muted}
-              fontSize={10}
+              fontSize={12}
               fontFamily="Calibri, Arial, sans-serif"
             >
               {d.x ?? i + 1}
@@ -618,7 +716,7 @@ export function WordLineChart({
               <polyline
                 fill="none"
                 stroke={s.color}
-                strokeWidth={2.2}
+                strokeWidth={2.6}
                 points={points}
               />
               {data.map((d, i) => (
@@ -626,25 +724,40 @@ export function WordLineChart({
                   key={`${s.key}-${i}`}
                   cx={xPos(d.x ?? 0)}
                   cy={yPos(d[s.key] ?? 0)}
-                  r={2.8}
+                  r={i === data.length - 1 ? 4.2 : 2.6}
                   fill={s.color}
                 />
               ))}
             </g>
           );
         })}
+        {endLabels(data, series, yPos).map((label) => (
+          <text
+            key={`end-${label.key}`}
+            x={xPos(label.x) - 12}
+            y={label.y}
+            textAnchor="end"
+            fill={label.color}
+            fontSize={12}
+            fontWeight={700}
+            fontFamily="Calibri, Arial, sans-serif"
+          >
+            {formatCompactINR(label.value)}
+          </text>
+        ))}
         <text
           x={W / 2}
           y={pad.t + plotH + 32}
           textAnchor="middle"
           fill={WORD.muted}
-          fontSize={11}
+          fontSize={12}
           fontFamily="Calibri, Arial, sans-serif"
         >
           {xLabel}
         </text>
         {series.map((s, i) => {
-          const lx = pad.l + i * 190;
+          const slot = Math.min(200, (W - pad.l - 20) / Math.max(series.length, 1));
+          const lx = pad.l + i * slot;
           return (
             <g key={`leg-${s.key}`}>
               <line
@@ -653,14 +766,14 @@ export function WordLineChart({
                 y1={H - 16}
                 y2={H - 16}
                 stroke={s.color}
-                strokeWidth={2.2}
+                strokeWidth={2.6}
               />
-              <circle cx={lx + 9} cy={H - 16} r={2.8} fill={s.color} />
+              <circle cx={lx + 9} cy={H - 16} r={3} fill={s.color} />
               <text
                 x={lx + 24}
                 y={H - 12}
                 fill={WORD.ink}
-                fontSize={11}
+                fontSize={13}
                 fontFamily="Calibri, Arial, sans-serif"
               >
                 {s.label}
@@ -689,8 +802,8 @@ export function WordBarChart({
   series: BarSeries[];
 }) {
   const W = 760;
-  const H = 332;
-  const pad = { l: 64, r: 20, t: 46, b: 68 };
+  const H = 360;
+  const pad = { l: 68, r: 20, t: 52, b: 72 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
   const maxY = Math.max(
@@ -698,9 +811,15 @@ export function WordBarChart({
     ...categories.flatMap((c) => series.map((s) => c.values[s.key] ?? 0)),
   );
   const yMax = niceMax(maxY);
-  const yTicks = 5;
+  const yTicks = 6;
   const groupW = plotW / Math.max(categories.length, 1);
-  const barW = Math.min(30, (groupW * 0.68) / Math.max(series.length, 1));
+  const gap = categories.length > 8 ? 3 : 8;
+  const barW = Math.min(
+    categories.length > 8 ? 14 : 36,
+    (groupW * 0.7) / Math.max(series.length, 1),
+  );
+  const dense = categories.length > 8;
+  const denseMarks = new Set(keyPointIndexes(categories.length));
 
   const yPos = (y: number) => pad.t + plotH - (y / yMax) * plotH;
 
@@ -716,15 +835,22 @@ export function WordBarChart({
       >
         <text
           x={W / 2}
-          y={26}
+          y={28}
           textAnchor="middle"
           fill={WORD.blue}
-          fontSize={14}
+          fontSize={17}
           fontWeight={700}
           fontFamily="Calibri, Arial, sans-serif"
         >
           {title}
         </text>
+        <rect
+          x={pad.l}
+          y={pad.t}
+          width={plotW}
+          height={plotH}
+          fill={WORD.chartPlot}
+        />
         {Array.from({ length: yTicks + 1 }).map((_, i) => {
           const value = (yMax / yTicks) * i;
           const y = yPos(value);
@@ -742,7 +868,7 @@ export function WordBarChart({
                 y={y + 4}
                 textAnchor="end"
                 fill={WORD.muted}
-                fontSize={10}
+                fontSize={12}
                 fontFamily="Calibri, Arial, sans-serif"
               >
                 {formatCompactINR(value)}
@@ -753,26 +879,31 @@ export function WordBarChart({
         {categories.map((cat, ci) => {
           const gx = pad.l + ci * groupW + groupW / 2;
           const totalBars = series.length;
+          const showValue = !dense || denseMarks.has(ci);
           return (
             <g key={cat.label}>
               {series.map((s, si) => {
                 const value = cat.values[s.key] ?? 0;
                 const h = (value / yMax) * plotH;
-                const x = gx - (totalBars * barW + (totalBars - 1) * 8) / 2 + si * (barW + 8);
+                const x =
+                  gx - (totalBars * barW + (totalBars - 1) * gap) / 2 + si * (barW + gap);
                 const y = pad.t + plotH - h;
                 return (
                   <g key={s.key}>
                     <rect x={x} y={y} width={barW} height={Math.max(h, 0)} fill={s.color} />
-                    <text
-                      x={x + barW / 2}
-                      y={y - 5}
-                      textAnchor="middle"
-                      fill={WORD.ink}
-                      fontSize={9}
-                      fontFamily="Calibri, Arial, sans-serif"
-                    >
-                      {formatCompactINR(value)}
-                    </text>
+                    {showValue ? (
+                      <text
+                        x={x + barW / 2}
+                        y={Math.max(pad.t + 10, y - 6)}
+                        textAnchor="middle"
+                        fill={WORD.ink}
+                        fontSize={dense ? 9 : 12}
+                        fontWeight={700}
+                        fontFamily="Calibri, Arial, sans-serif"
+                      >
+                        {formatCompactINR(value)}
+                      </text>
+                    ) : null}
                   </g>
                 );
               })}
@@ -781,7 +912,7 @@ export function WordBarChart({
                 y={pad.t + plotH + 18}
                 textAnchor="middle"
                 fill={WORD.ink}
-                fontSize={10}
+                fontSize={dense ? 10 : 13}
                 fontFamily="Calibri, Arial, sans-serif"
               >
                 {cat.label}
@@ -790,7 +921,9 @@ export function WordBarChart({
           );
         })}
         {series.map((s, i) => {
-          const lx = pad.l + 200 + i * 170;
+          const slot = 180;
+          const start = pad.l + Math.max(0, (plotW - series.length * slot) / 2);
+          const lx = start + i * slot;
           return (
             <g key={`leg-${s.key}`}>
               <rect x={lx} y={H - 26} width={12} height={12} fill={s.color} />
@@ -798,7 +931,7 @@ export function WordBarChart({
                 x={lx + 18}
                 y={H - 16}
                 fill={WORD.ink}
-                fontSize={11}
+                fontSize={13}
                 fontFamily="Calibri, Arial, sans-serif"
               >
                 {s.label}

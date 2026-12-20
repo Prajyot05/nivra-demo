@@ -21,6 +21,13 @@ import {
   V2SipAdvisoryDossier,
   V2_SIP_CALCULATOR_REPORT_ID,
 } from "@/components/v2/reports/sip-advisory-dossier";
+import {
+  sipClosingNote,
+  sipGrowthNote,
+  sipMixNote,
+  V2ChartNote,
+  V2ClosingTakeaway,
+} from "@/components/v2/advisory-notes";
 import { V2ChartFrame, V2_CHART_CLASS } from "@/components/v2/chart-frame";
 import {
   V2MoneyField,
@@ -527,13 +534,15 @@ export function V2SipCalculator() {
                         }
                       />
                     </V2ChartFrame>
+                    <V2ChartNote>{sipGrowthNote(result.schedule)}</V2ChartNote>
                   </V2Section>
 
                   <V2Section title="Corpus mix" subtitle="Invested, gain, and tax">
-                    <V2ChartFrame heightClass="min-h-[280px] h-[280px]">
+                    <V2ChartFrame heightClass="min-h-[168px] h-auto">
                       <CompositionChart
                         title=""
-                        className={V2_CHART_CLASS}
+                        className="h-auto !border-0 !bg-transparent !p-0 !shadow-none !rounded-none"
+                        readable
                         centerValue={
                           corpusView === "inflation"
                             ? (result.inflationAdjusted ?? result.maturity)
@@ -557,12 +566,13 @@ export function V2SipCalculator() {
                         ]}
                       />
                     </V2ChartFrame>
-                    <div className="mt-2 grid grid-cols-2 gap-2 text-[12px] text-[var(--v2-muted)]">
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-[15px] font-medium text-[var(--v2-ink)]">
                       <span>Tax: {formatINRCurrency(result.tax)}</span>
                       <span className="text-right">
                         Net: {formatINRCurrency(result.netAfterTax)}
                       </span>
                     </div>
+                    <V2ChartNote>{sipMixNote(result.gain, result.totalInvested)}</V2ChartNote>
                   </V2Section>
                 </div>
 
@@ -594,6 +604,18 @@ export function V2SipCalculator() {
                     }))}
                   />
                 </V2Section>
+
+                <V2ClosingTakeaway>
+                  {sipClosingNote({
+                    monthlyInvestment: sipMonthly,
+                    investYears,
+                    gain: result.gain,
+                    tax: result.tax,
+                    netAfterTax: result.netAfterTax,
+                    delayMonths: sipDelay,
+                    costOfDelay: result.costOfDelay ?? null,
+                  })}
+                </V2ClosingTakeaway>
 
                 <V2Disclaimer>
                   Figures are for illustration only. SIP projections compound with the stated

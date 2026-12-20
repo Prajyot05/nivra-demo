@@ -9,6 +9,9 @@ import { type LoanEmiReportData } from "@/components/reports/loan-emi-dossier";
 import {
   rs,
   WORD,
+  WordBarChart,
+  WordChartNote,
+  WordConclusion,
   WordInputs,
   WordKvTable,
   WordLineChart,
@@ -85,6 +88,11 @@ export function V2LoanEmiAdvisoryDossier({
     data.delayedRecoverMonthlySip - data.recoverMonthlySip,
   );
   const first = data.schedule[0];
+  const firstYear = yearlyRows[0];
+  const emiTurn = yearlyRows.find((row) => row.principal > row.interest);
+  const interestTurn = yearlyRows.find(
+    (row) => row.balance > 0 && row.interestToDate > row.balance,
+  );
 
   return (
     <WordReportSheet
@@ -93,7 +101,6 @@ export function V2LoanEmiAdvisoryDossier({
       clientName={client}
       age={data.age}
       contact={contact}
-      thankYou="Thank you for reviewing the customized Loan EMI report. We appreciate your trust in Nivra Fintech and remain committed to providing high-quality, goal-oriented financial solutions. Please contact us should you require any further assistance."
     >
       <WordSectionTitle color={WORD.purpleTitle}>
         Loan Analysis for {client}
@@ -116,14 +123,19 @@ export function V2LoanEmiAdvisoryDossier({
           { label: "Loan Amount", value: rs(data.totalPrincipal), bold: true },
           { label: "Interest Rate", value: formatPercent(data.interestPct), bold: true },
           { label: "Loan Term", value: `${data.years} yrs`, bold: true },
-          { label: "Monthly EMI", value: rs(data.emi), bold: true },
+          {
+            label: "Monthly EMI",
+            value: rs(data.emi),
+            tone: "blue",
+            emphasis: true,
+          },
         ]}
         right={[
           {
             label: "Total EMI Paid at end of term",
             value: rs(data.totalPaid),
             tone: "red",
-            bold: true,
+            emphasis: true,
           },
           {
             label: "Total Interest Paid at end of term",
@@ -158,7 +170,8 @@ export function V2LoanEmiAdvisoryDossier({
           {
             label: "Monthly SIP Amount",
             value: rs(data.recoverMonthlySip),
-            bold: true,
+            tone: "blue",
+            emphasis: true,
           },
           {
             label: "Expected Rate of Return",
@@ -219,19 +232,85 @@ export function V2LoanEmiAdvisoryDossier({
       />
       </WordKeepTogether>
 
-      <WordLineChart
-        title="Loan Payment Performance"
-        xLabel="Year"
-        data={yearlyRows.map((row) => ({
-          x: row.year,
-          balance: row.balance,
-          interest: row.interestToDate,
-        }))}
-        series={[
-          { key: "balance", label: "Amount still owed", color: "#5B9BD5" },
-          { key: "interest", label: "Interest paid so far", color: "#C0504D" },
-        ]}
-      />
+      <WordKeepTogether>
+        <WordBarChart
+          title="Loan reduced and interest paid each year"
+          categories={yearlyRows.map((row) => ({
+            label: `Y${row.year}`,
+            values: { principal: row.principal, interest: row.interest },
+          }))}
+          series={[
+            { key: "principal", label: "Loan reduced", color: WORD.blue },
+            { key: "interest", label: "Interest paid", color: WORD.red },
+          ]}
+        />
+        <WordChartNote>
+          {emiTurn && firstYear && firstYear.interest >= firstYear.principal ? (
+            <>
+              Until year {emiTurn.year}, more of the EMI goes to{" "}
+              <span style={{ color: WORD.red }}>interest</span>. After that, more of the EMI
+              starts reducing the loan.
+            </>
+          ) : emiTurn ? (
+            <>
+              From year {emiTurn.year}, more of the EMI reduces the loan than goes to{" "}
+              <span style={{ color: WORD.red }}>interest</span>. The blue bars then stay taller
+              than the red bars.
+            </>
+          ) : (
+            <>
+              In every year, <span style={{ color: WORD.red }}>interest</span> stays higher
+              than the loan reduced. That is why total interest reaches{" "}
+              <span style={{ color: WORD.red }}>{rs(data.totalInterest)}</span>.
+            </>
+          )}
+        </WordChartNote>
+      </WordKeepTogether>
+
+      <WordKeepTogether>
+        <WordLineChart
+          title="Amount still owed and interest paid so far"
+          xLabel="Year"
+          data={yearlyRows.map((row) => ({
+            x: row.year,
+            balance: row.balance,
+            interest: row.interestToDate,
+          }))}
+          series={[
+            { key: "balance", label: "Amount still owed", color: WORD.blue },
+            { key: "interest", label: "Interest paid so far", color: WORD.red },
+          ]}
+        />
+        <WordChartNote>
+          {interestTurn ? (
+            <>
+              The lines cross in year {interestTurn.year}. After that, the red line stays
+              above the blue line, because{" "}
+              <span style={{ color: WORD.red }}>interest paid so far</span> is more than the
+              loan still left.
+            </>
+          ) : data.totalInterest > data.principal ? (
+            <>
+              The red line keeps rising even as the blue line falls. By the last year,{" "}
+              <span style={{ color: WORD.red }}>interest paid so far</span> is higher than the
+              original loan.
+            </>
+          ) : (
+            <>
+              The loan falls each year, while{" "}
+              <span style={{ color: WORD.red }}>interest paid so far</span> keeps rising to{" "}
+              <span style={{ color: WORD.red }}>{rs(data.totalInterest)}</span>.
+            </>
+          )}
+        </WordChartNote>
+      </WordKeepTogether>
+
+      <WordConclusion>
+        Pay {rs(data.emi)} every month until the loan is closed. The extra cost is{" "}
+        <span style={{ color: WORD.red }}>{rs(data.totalInterest)} in interest</span>. Start
+        the optional SIP of {rs(data.recoverMonthlySip)} now so that interest can be covered
+        by the end.
+      </WordConclusion>
     </WordReportSheet>
   );
 }
